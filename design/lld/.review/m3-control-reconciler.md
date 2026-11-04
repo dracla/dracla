@@ -3,20 +3,20 @@ artifact: swe-design-review-attestation
 schema_version: 6
 scope_key: 202f0bb5683e170f68f1ef7a879d35208c809c529b0d397d2dcbc26cd6e54d01
 scope: {"kind": "path", "primary_target": "design/lld/m3-control-reconciler.md", "repository": ".", "selector": "design/lld/m3-control-reconciler.md"}
-review_content_identity_sha256: 7f64138fb5194d44228b70f83fab9de3fe8dca26196a45331dd90db3ddf8953f
-target_content_identity_sha256: 0b9f7db6d2bef672ceadf3b2684123d285d5dcf47c7c0f62bcc9795b1b2342df
-baseline_content_identity_sha256: 7711f34330fefd8ab5d215c3c1feb43c37afafedf044585b12bcbf43d8221152
-target_documents: [{"executable": false, "path": "design/lld/m3-control-reconciler.md", "repository": ".", "sha256": "3d4bb7e0b9b91763b1a60688528eecd406041a80ec8e091c3f2f2fcbf0f71fa4"}]
-baseline_documents: [{"executable": false, "path": "design/high-level-design.md", "repository": ".", "sha256": "fd76a3345e9fbafed9909e2bc64bccd947b32d171972f3ca90e32039a9d4110e"}, {"executable": false, "path": "design/lld/m1-conformance-kernel.md", "repository": ".", "sha256": "f29e26200dca12869aee89609d7136138992f34454697be95f1cbd70ed949e6a"}, {"executable": false, "path": "design/requirements.md", "repository": ".", "sha256": "eb04181fabcade4a8bc807795b1fba70a012eb935dca2a6d84eca952b3c067df"}]
-design_dependency_documents: [{"executable": false, "path": "design/high-level-design.md", "repository": ".", "sha256": "fd76a3345e9fbafed9909e2bc64bccd947b32d171972f3ca90e32039a9d4110e"}, {"executable": false, "path": "design/lld/m1-conformance-kernel.md", "repository": ".", "sha256": "f29e26200dca12869aee89609d7136138992f34454697be95f1cbd70ed949e6a"}, {"executable": false, "path": "design/requirements.md", "repository": ".", "sha256": "eb04181fabcade4a8bc807795b1fba70a012eb935dca2a6d84eca952b3c067df"}]
-plan_binding: {"base_revision": "95fbea79ccd119ce6bce3f4a42123d12860f39dc", "documents": [{"executable": false, "path": "design/lld/m3-control-reconciler.md", "plan_key": "m3", "sha256": "3d4bb7e0b9b91763b1a60688528eecd406041a80ec8e091c3f2f2fcbf0f71fa4", "slice_convention": "hierarchical-v1"}], "predecessors": [{"executable": false, "path": "design/lld/m3-control-reconciler.md", "sha256": "eb25804e898db10a624b19998ef105ab2b8e8226be920b76933f996bd8a64f69"}]}
-security_review: {"actual": "dbb", "binding_identity_sha256": "25025e32a4472ff4516ba4bb72d74c4897c838f5c6a081a73a01c0e7a2a1b07d", "requested": "dbb", "reviewer": "/root/pr62_narrative_design_dbb", "schema_version": 1}
+review_content_identity_sha256: ef31a2b4b444400ce9c90ec8d2fecdd65669f12d182d7917a51d90a234c3c214
+target_content_identity_sha256: 9cbc9cbc35e1790007cd71cb6354dc89c1db373f4c74f8b842072ad7f82e21a1
+baseline_content_identity_sha256: 4240aef12b46859ddc65c13b7298fa49d30d4b930ef601c8e5cc72e4a7149800
+target_documents: [{"executable": false, "path": "design/lld/m3-control-reconciler.md", "repository": ".", "sha256": "87d79fea851cae26b012cdb71c532ff5f6bd6367dfc00f3d4b6eff43fe42ba2e"}]
+baseline_documents: [{"executable": false, "path": "design/high-level-design.md", "repository": ".", "sha256": "1b83039e6654e8686952168d644af3fdf1c64d91a2985c90d16df68dbdc3c6c3"}, {"executable": false, "path": "design/lld/m1-conformance-kernel.md", "repository": ".", "sha256": "28fcec9750c14b4d63d66f2ebbf540b909cead58ed91a2acd7b7103d35d404b2"}, {"executable": false, "path": "design/requirements.md", "repository": ".", "sha256": "eb04181fabcade4a8bc807795b1fba70a012eb935dca2a6d84eca952b3c067df"}]
+design_dependency_documents: [{"executable": false, "path": "design/high-level-design.md", "repository": ".", "sha256": "1b83039e6654e8686952168d644af3fdf1c64d91a2985c90d16df68dbdc3c6c3"}, {"executable": false, "path": "design/lld/m1-conformance-kernel.md", "repository": ".", "sha256": "28fcec9750c14b4d63d66f2ebbf540b909cead58ed91a2acd7b7103d35d404b2"}, {"executable": false, "path": "design/requirements.md", "repository": ".", "sha256": "eb04181fabcade4a8bc807795b1fba70a012eb935dca2a6d84eca952b3c067df"}]
+plan_binding: {"base_revision": "63c7ac95b02c195650bcbe47c46a953c9b7b759a", "documents": [{"executable": false, "path": "design/lld/m3-control-reconciler.md", "plan_key": "m3", "sha256": "87d79fea851cae26b012cdb71c532ff5f6bd6367dfc00f3d4b6eff43fe42ba2e", "slice_convention": "hierarchical-v1"}], "predecessors": [{"executable": false, "path": "design/lld/m3-control-reconciler.md", "sha256": "3d4bb7e0b9b91763b1a60688528eecd406041a80ec8e091c3f2f2fcbf0f71fa4"}]}
+security_review: {"actual": "dbb", "binding_identity_sha256": "bc991f7c8adf3a95be3cb4b9c4985819eb0afac7c24504500dab70fa523732f9", "requested": "dbb", "reviewer": "/root/pr64_m3_connect_owner_dbb", "schema_version": 1}
 document_repository: "."
 document_path: "design/lld/m3-control-reconciler.md"
-document_revision_provenance: "95fbea79ccd119ce6bce3f4a42123d12860f39dc"
-document_sha256: 3d4bb7e0b9b91763b1a60688528eecd406041a80ec8e091c3f2f2fcbf0f71fa4
+document_revision_provenance: "63c7ac95b02c195650bcbe47c46a953c9b7b759a"
+document_sha256: 87d79fea851cae26b012cdb71c532ff5f6bd6367dfc00f3d4b6eff43fe42ba2e
 verdict: clean
-attested_at: 2026-11-02T01:09:55Z
+attested_at: 2026-11-07T16:00:29Z
 ---
 <!-- swe-design-review-attestation:v6 -->
 
