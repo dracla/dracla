@@ -34,13 +34,16 @@ under HLD §§4–5, 6.6, 6.9, 6.10.2, 8.1.2 and 9. M1/M2 code is interface
 context. A missing or contradictory normative contract returns to design
 review; an implementation must not invent a wire field or recovery transition.
 
-M4 owns webhook enforcement, GitHub checks, routing and publication-reservation
-confirmation. M5 owns portal authentication, key-wrap services, reader-proof
-checks and hosted-export authorization/download. M6 owns App creation assistance,
-repository provisioning, secret installation, Connect and end-to-end install
-resume. M7 owns product polish and assembled release evidence. M3 supplies real
-engines and explicit integration contracts; it does not advertise those later
-systems as operational.
+M4 owns webhook enforcement, GitHub checks, routing, publication-reservation
+confirmation and the shared durable mutation executor. M5 owns portal
+authentication, authenticated Connect inputs and producers, key-wrap services,
+reader-proof checks and hosted-export authorization/download. M6 owns App
+creation assistance, repository provisioning, bootstrap proof production,
+secret installation and the end-to-end installation/Connect-resume journey;
+it consumes the M5 Connect producer and M4 writer rather than duplicating them.
+M7 owns product polish and assembled release evidence. M3 supplies real engines
+and explicit integration contracts; it does not advertise those later systems
+as operational.
 
 ## 2. Ownership and interfaces
 
@@ -404,14 +407,19 @@ untrusted textual CSV cell with an apostrophe before CSV encoding; JSON keeps
 the original value. Numeric schema fields remain numeric.
 
 Stream to those files without retaining a whole plaintext export in memory.
-After both requested formats finish, flush/fsync and publish without replacing
-an existing destination. A renderer, disk or publication error is non-success
-and removes every created staging/partial output by its held file identity.
-A process killed before cleanup can leave a private staging file; it is never
-a completed/reusable export. The operator may explicitly remove it after the
-run stops; there is no automatic path-based cleanup of unrelated files.
-File deletion is not a secure-erasure claim. Stdout, logs and workflow artifacts
-are not local export destinations in M3. Hosted jobs accept no filesystem path.
+After both requested formats finish, flush/fsync and publish each complete file
+without replacing an existing destination. Multiple local destinations publish
+sequentially, not as an atomic pair. Report success only after every requested
+file is fully published; an individual final filename is not evidence that the
+whole request completed. A handled renderer, disk or publication error is
+non-success and removes every created staging/partial output by held identity.
+An abrupt process stop can leave private staging files and one or more complete
+final-name files without command success. These are outputs from an incomplete attempt;
+a new invocation does not reuse them and still rejects existing destinations.
+After the run stops, the operator may explicitly remove its known outputs;
+there is no automatic path-based cleanup of unrelated files. File deletion is
+not a secure-erasure claim. Stdout, logs and workflow artifacts are not local
+export destinations in M3. Hosted jobs accept no filesystem path.
 
 Hosted export is an explicit validated workflow request, not a side effect of
 ordinary mutations. Write only its encrypted JSON/CSV pair under the existing
@@ -787,9 +795,12 @@ secret names and previous completion flags are not proof.
 Upgrades are explicit adopter changes to the protected pins with verification
 before keys are available. Retain the previously verified pins and artifacts
 for rollback; rollback passes the same verification and never rewrites events.
-Backup recovery verifies all saved ref/head identities before bootstrap/replay;
-replacement repository IDs require administrator-authorized rebind, not an
-automatic trust transfer.
+Backup recovery checks the saved application branch-head identities and their
+complete authenticated history before bootstrap/replay. The completed M3
+exercise covers that engine boundary; it does not establish HLD §9.1's full
+captured-ref backup completeness or replacement branch/tag-domain equality.
+Replacement repository IDs require administrator-authorized rebind, not an
+automatic trust transfer; that transition remains prospective M6 work.
 
 App-key incident recovery follows HLD §8.1.2, including the all-token
 containment barrier before final repair/restoration. A successful successor key
@@ -889,6 +900,18 @@ traceability for every M3-owned requirement. Acceptance: exact-head reviewed
 implementation, full validation and packaged command seams; every required live
 probe either passed or explicitly blocks the production claim. M4/M5/M6
 integration gates remain visible and cannot be reported as completed M3 work.
+
+The retained `control/README.md`, `core/tests/test_records_6.py` and M3/6.1
+verification rows exercise saved application branch heads, reachable history,
+identity rejection and the authenticated engines. Their historical "complete
+mirror" and "exact backup refs" wording is limited to that branch-only fixture;
+it is not evidence of the successor HLD §9.1 backup/restore guarantee. Preserve
+the issued slice definitions and original results under that boundary.
+Prospective `m6/11`–`m6/15` own full captured-ref/object verification, exact
+branch/tag-only import, retained PR refs and PR-only objects, unsupported-ref
+blocking, separate backup/restore results, exact broken copying and separately
+authorized healthy activation, including the shipped backup/restore runbook.
+Completed M3 evidence cannot close those M6 acceptance checks.
 
 ## 8. Validation and approval
 

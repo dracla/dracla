@@ -1002,13 +1002,18 @@ decidable over a complete valid history: each produces a decision, and each
 failure is corruption. A complete valid fold therefore always returns an empty
 `unresolved` set, and M1 asserts that rather than inventing a case to fill it.
 
-The populating conditions belong to partial and repairing replay — a fold over
-history that is intact in ancestry but incomplete in content, such as the
-recovery and rebuild paths §9.1 defines. The index assigns §9.1 to M3, so M3
-owns when a tuple enters and leaves this set, using the representation M1 fixes
-here. M1 proves the representation and the materializer honor it by
-constructing a state with a non-empty set directly. A projection may never add
-to the set.
+No current replay producer populates this set. M3 requires complete,
+authenticated canonical history and fails the whole fold on missing or corrupt
+content; it does not infer record-scoped decisions from a partial history.
+HLD §9.1 preserves a backup's defects during exact copying and blocks live
+activation when source health is unproved. A separately requested repair uses
+only its existing authorized transitions; neither copy nor activation creates
+a partial-replay exception.
+
+M1 retains the representation and materializer contract, with a non-empty set
+constructed directly in its fixtures. A projection may never add to the set.
+Defining a production replay condition that populates it requires a separately
+approved recovery contract; it is not an unimplemented M3 completion obligation.
 
 ### Acceptance evidence
 
@@ -1394,9 +1399,11 @@ exemption fold, in-flight marker, decision fence, and packed user shard, plus:
 one active-agreement object, one exemption fold, one marker, and one fence.
 
 **Pre-activation active-agreement representation.** §5.3 enumerates only the
-activated shape of `agreements/active.enc.json`, but §5.4 has install create an
-empty projection before any `agreement_activated` exists, and the §6.3 check
-path reads this file unconditionally. The pre-activation encoding is therefore
+activated shape of `agreements/active.enc.json`, but §6.10.2 has the first
+genuine Connect materialize normal coverage after `project_connected`, before
+any `agreement_activated` exists. Installation creates only bootstrap and idle
+guards before Connect. The §6.3 check path reads this file unconditionally once
+normal coverage exists. The pre-activation encoding is therefore
 required and is closed here rather than left to each implementation:
 `agreement_id`, `active_version`, and `activation_event_id` are `null`,
 `accepted_versions` and `retired_versions` are `[]`, `projection_format` is 1,
